@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAAR Sound Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eef1f8;--ink:#171a3a;--card:#fff;--line:#c9cfe3;--hot:#4338ca;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#12142b;--ink:#e9ebfa;--card:#1c1f3d;--line:#353a68;--hot:#a5b4fc;--on:#12142b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans',system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 64px}
+h1{font:800 clamp(2.2rem,9vw,4rem)/1 'Bricolage Grotesque',sans-serif;margin:12px 0}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:100%}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}
+.go{background:var(--hot);color:var(--on);border-color:var(--hot);width:100%;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.row input[type=url]{flex:1;min-width:180px}
+audio{width:100%;margin-top:8px}
+#status{min-height:1.6em;font-weight:600}
+.seg{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.seg button{padding:2px 8px;font-variant-numeric:tabular-nums;align-self:start;color:var(--hot)}
+.seg p{margin:0;white-space:pre-wrap}
+[hidden]{display:none!important}
+@media print{:root{--bg:#fff;--ink:#000;--card:#fff}header,.controls,#status,audio,#export{display:none!important}.seg button{border:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>MAAR Sound Flow</h1>
+<p>Turn speech into a timestamped transcript. Free, and your audio is processed on your own device.</p>
+<p><strong>For the best result, speak clearly</strong>, stay close to the mic and avoid background noise or music. Uploads should have clear audio with one person talking at a time.</p>
+</header>
+<div class="controls">
+<div class="row"><input type="file" id="file" accept="audio/*,video/*" aria-label="Upload audio or video"></div>
+<div class="row"><input type="url" id="url" placeholder="Or paste a direct audio/video file link" aria-label="Audio link"><button id="load">Load link</button></div>
+<div class="row"><button id="rec">Start recording</button><span id="timer" role="status"></span></div>
+<audio id="player" controls hidden></audio>
+<div class="row">
+<label>Spoken language <select id="lang"><option value="">Choose…</option></select></label>
+<label>Accuracy <select id="model">
+<option value="onnx-community/whisper-base">Fast (smallest download)</option>
+<option value="onnx-community/whisper-small" selected>Better</option>
+<option value="onnx-community/whisper-large-v3-turbo">Best (needs WebGPU, large download)</option>
+</select></label>
+</div>
+<button class="go" id="go" disabled>Transcribe</button>
+</div>
+<p id="status" role="status"></p>
+<div id="export" class="row" hidden>
+<button data-x="pdf">Save as PDF</button><button data-x="docx">Word</button><button data-x="txt">Text</button><button data-x="srt">SRT</button><button data-x="vtt">VTT</button><button data-x="copy">Copy</button>
+</div>
+<section id="out" aria-label="Transcript"></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.iife.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
