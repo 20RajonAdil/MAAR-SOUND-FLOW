@@ -67,6 +67,17 @@ $('go').onclick = async () => {
   try { audio = await decode(blob); }
   catch { return finish('This file could not be read. Try MP3, WAV or M4A.'); }
   const source = blob, lang = $('lang').value;
+  if ($('model').value === 'cloud') {
+    doneLang = lang; segments = []; render(); say('Sending audio to the cloud…');
+    try {
+      await cloudTranscribe(audio.mono, lang, (part, done) => {
+        if (source !== blob) throw new Error('Audio changed. Press Transcribe again.');
+        segments.push(...part); render(); say(`Transcribing: ${Math.round(done * 100)}%`);
+      });
+      finish(segments.length ? 'Done. Check it against the audio; you can tap any text to correct it.' : 'No speech was found.');
+    } catch (e) { finish(e.message + (segments.length ? ' The transcript below is incomplete.' : '')); }
+    return;
+  }
   if (!worker) worker = new Worker('worker.js', { type: 'module' });
   worker.onerror = () => { worker = null; finish('The transcription engine failed to load. Check your connection and reload.'); };
   worker.onmessage = ({ data }) => {

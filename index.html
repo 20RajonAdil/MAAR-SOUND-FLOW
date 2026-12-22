@@ -30,7 +30,7 @@ audio{width:100%;margin-top:8px}
 <main>
 <header>
 <h1>MAAR Sound Flow</h1>
-<p>Turn speech into a timestamped transcript. Free, and your audio is processed on your own device.</p>
+<p>Turn speech into a timestamped transcript. Free. Audio stays on your device unless you choose Cloud, which sends it to Groq through this site’s server.</p>
 <p><strong>For the best result, speak clearly</strong>, stay close to the mic and avoid background noise or music. Uploads should have clear audio with one person talking at a time.</p>
 </header>
 <div class="controls">
@@ -44,6 +44,7 @@ audio{width:100%;margin-top:8px}
 <option value="onnx-community/whisper-base">Fast (smallest download)</option>
 <option value="onnx-community/whisper-small" selected>Better</option>
 <option value="onnx-community/whisper-large-v3-turbo">Best (needs WebGPU, large download)</option>
+<option value="cloud">Cloud (Whisper large-v3, sends audio to Groq)</option>
 </select></label>
 </div>
 <button class="go" id="go" disabled>Transcribe</button>
@@ -55,6 +56,7 @@ audio{width:100%;margin-top:8px}
 <section id="out" aria-label="Transcript"></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.iife.js"></script>
+<script src="cloud.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

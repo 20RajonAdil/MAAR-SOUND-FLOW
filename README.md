@@ -2,7 +2,15 @@
 
 Free, in-browser transcription with timestamps. Upload a file, load a direct link, or record.
 
-Built on [OpenAI Whisper](https://github.com/openai/whisper) running through [Transformers.js](https://github.com/huggingface/transformers.js). No server or API key. Audio is processed on your device; the model and libraries download from public CDNs.
+Built on [OpenAI Whisper](https://github.com/openai/whisper) running through [Transformers.js](https://github.com/huggingface/transformers.js). The on-device options need no server or API key; the model and libraries download from public CDNs.
+
+## Cloud mode (optional)
+Uses Whisper large-v3 on Groq through `api/transcribe.js`.
+1. Create a key at console.groq.com.
+2. Import this repo into Vercel.
+3. Add the environment variable `GROQ_API_KEY` and redeploy.
+
+The endpoint is public, so anyone who finds it can use up your quota. Keep the key on the free plan, or add rate limiting before enabling billing.
 
 ## Run
 GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
