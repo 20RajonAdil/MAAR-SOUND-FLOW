@@ -24,14 +24,20 @@ function wav(a) {
   return new Blob([v], { type: 'audio/wav' });
 }
 
-async function cloudTranscribe(audio, language, onPart) {
+async function cloudTranscribe(audio, language, key, onPart) {
   for (let from = 0; from < audio.length;) {
     const to = cutPoint(audio, from), body = new FormData();
     body.append('file', wav(audio.subarray(from, to)), 'chunk.wav');
     body.append('language', language);
-    const r = await fetch('api/transcribe', { method: 'POST', body });
+    if (key) {
+      body.append('model', 'whisper-large-v3');
+      body.append('response_format', 'verbose_json');
+      body.append('temperature', '0');
+    }
+    const r = await fetch(key ? 'https://api.groq.com/openai/v1/audio/transcriptions' : 'api/transcribe',
+      { method: 'POST', body, headers: key ? { Authorization: `Bearer ${key}` } : {} });
     const data = await r.json().catch(() => null);
-    if (!r.ok || !data) throw new Error(data?.error || 'Cloud mode only works on the Vercel deployment.');
+    if (!r.ok || !data) throw new Error(data?.error?.message || data?.error || 'Enter your Groq API key, or use the Vercel site.');
     const offset = from / RATE, limit = to / RATE;
     onPart(data.segments.map(s => ({ start: offset + s.start, end: offset + Math.min(s.end, limit), text: s.text.trim() })).filter(s => s.text), to / audio.length);
     from = to;

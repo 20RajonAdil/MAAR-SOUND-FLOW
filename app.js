@@ -7,6 +7,7 @@ let blob, segments = [], busy = false, recorder, tick, worker, doneLang = 'en';
 const say = t => $('status').textContent = t;
 const ready = () => $('go').disabled = busy || !blob || !$('lang').value;
 $('lang').onchange = ready;
+$('model').onchange = () => $('keyrow').hidden = $('model').value !== 'cloud';
 
 function setAudio(b) {
   blob = b;
@@ -70,7 +71,7 @@ $('go').onclick = async () => {
   if ($('model').value === 'cloud') {
     doneLang = lang; segments = []; render(); say('Sending audio to the cloud…');
     try {
-      await cloudTranscribe(audio.mono, lang, (part, done) => {
+      await cloudTranscribe(audio.mono, lang, $('key').value.trim(), (part, done) => {
         if (source !== blob) throw new Error('Audio changed. Press Transcribe again.');
         segments.push(...part); render(); say(`Transcribing: ${Math.round(done * 100)}%`);
       });

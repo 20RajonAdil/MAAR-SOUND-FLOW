@@ -30,7 +30,7 @@ audio{width:100%;margin-top:8px}
 <main>
 <header>
 <h1>MAAR Sound Flow</h1>
-<p>Turn speech into a timestamped transcript. Free. Audio stays on your device unless you choose Cloud, which sends it to Groq through this site’s server.</p>
+<p>Turn speech into a timestamped transcript. Free. Audio stays on your device unless you choose Cloud, which sends it to Groq.</p>
 <p><strong>For the best result, speak clearly</strong>, stay close to the mic and avoid background noise or music. Uploads should have clear audio with one person talking at a time.</p>
 </header>
 <div class="controls">
@@ -47,6 +47,7 @@ audio{width:100%;margin-top:8px}
 <option value="cloud">Cloud (Whisper large-v3, sends audio to Groq)</option>
 </select></label>
 </div>
+<div class="row" id="keyrow" hidden><input type="password" id="key" autocomplete="off" placeholder="Your Groq API key (leave blank on the Vercel site)" aria-label="Groq API key" style="flex:1"></div>
 <button class="go" id="go" disabled>Transcribe</button>
 </div>
 <p id="status" role="status"></p>
