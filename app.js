@@ -79,7 +79,7 @@ $('go').onclick = async () => {
     } catch (e) { finish(e.message + (segments.length ? ' The transcript below is incomplete.' : '')); }
     return;
   }
-  if (!worker) worker = new Worker('worker.js', { type: 'module' });
+  if (!worker) worker = new Worker('worker.js?v=3', { type: 'module' });
   worker.onerror = () => { worker = null; finish('The transcription engine failed to load. Check your connection and reload.'); };
   worker.onmessage = ({ data }) => {
     if (data.status) return say(data.status);

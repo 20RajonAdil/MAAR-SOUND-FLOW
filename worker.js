@@ -3,6 +3,7 @@ env.allowLocalModels = false;
 let asr, loaded;
 onmessage = async ({ data: { audio, model, language } }) => {
   try {
+    if (model === 'cloud') throw new Error('Old files are cached. Hard refresh the page and try again.');
     const gpu = !!(navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null));
     if (model.includes('turbo') && !gpu) throw new Error('The Best model needs WebGPU (recent Chrome or Edge on a capable computer). Choose Better instead.');
     if (loaded !== model) {
